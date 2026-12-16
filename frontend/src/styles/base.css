@@ -1,0 +1,61 @@
+:root {
+  font-family: 'DM Sans Variable', sans-serif;
+  color: #142d25;
+  background: #fbfcf8;
+  --green: #145b43;
+  --line: #dce4db;
+}
+button,
+summary {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+a:hover,
+button:hover {
+  opacity: 0.8;
+}
+.wrap {
+  width: min(1180px, 90%);
+  margin: auto;
+}
+nav {
+  height: 86px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.brand,
+.btn,
+.links,
+.hint,
+.badge,
+.float,
+.toolbar,
+.tabs,
+.upload {
+  display: flex;
+  align-items: center;
+}
+.brand {
+  gap: 7px;
+  font-size: 25px;
+  letter-spacing: -1.3px;
+  font-weight: 850;
+  color: #103d2c;
+}
+.links {
+  gap: 36px;
+}
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  gap: 10px;
+  background: var(--green);
+  color: white;
+  border-radius: 12px;
+  padding: 13px 20px;
+  font-weight: 650;
+  white-space: nowrap;
+}

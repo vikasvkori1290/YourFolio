@@ -1,0 +1,30 @@
+{
+  "name": "yourfolio",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w frontend",
+    "start": "npm start -w backend",
+    "test": "npm test --workspaces",
+    "lint": "eslint frontend backend",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run format:check && npm run lint && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9",
+    "concurrently": "^9",
+    "eslint": "^9",
+    "eslint-plugin-react": "^7",
+    "globals": "^16",
+    "prettier": "^3"
+  }
+}

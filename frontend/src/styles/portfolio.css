@@ -1,0 +1,814 @@
+.frame {
+  container-type: inline-size;
+  width: 100%;
+}
+.folio {
+  --line-local: color-mix(in srgb, var(--ink) 20%, transparent);
+  --serif: 'Fraunces Variable', serif;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  font:
+    400 clamp(15px, 1.75cqw, 21px)/1.5 'DM Sans Variable',
+    sans-serif;
+}
+.frame:not(.mini) .folio {
+  min-height: 100vh;
+}
+.folio-inner {
+  width: min(100%, 1200px);
+  margin: auto;
+}
+.mast {
+  position: relative;
+  isolation: isolate;
+  padding: 0 6% 6%;
+  overflow: hidden;
+}
+.folio header,
+.folio header div,
+.byline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.7em;
+}
+.folio header {
+  height: 4.6em;
+  font-size: 0.85em;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+}
+.folio header strong {
+  font-size: 1.45em;
+  letter-spacing: -0.06em;
+}
+.folio header a:hover {
+  text-decoration: underline;
+}
+.cover {
+  display: grid;
+  grid-template-columns: 52% 46%;
+  gap: 1.3em 2%;
+  grid-template-areas: 'name illustration' 'summary illustration';
+  padding: 5% 0;
+  align-content: center;
+  min-height: 30em;
+}
+.identity {
+  grid-area: name;
+  align-self: end;
+}
+.summary {
+  grid-area: summary;
+}
+.folio h1 {
+  font-weight: 750;
+  line-height: 0.97;
+  letter-spacing: -0.067em;
+  font-size: clamp(3em, 8.3cqw, 110px);
+}
+.folio h3 {
+  font-size: 1em;
+  font-weight: 650;
+  color: var(--a);
+  margin: 0.7em 0;
+}
+.folio .intro {
+  max-width: 36em;
+  white-space: pre-line;
+  opacity: 0.85;
+}
+.folio .contact {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4em;
+  padding: 0.75em 1.35em;
+  font-weight: 650;
+  font-size: 0.9em;
+  color: var(--paper);
+  background: var(--a);
+  margin-top: 1.4em;
+}
+.folio figure {
+  grid-area: illustration;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.folio figure > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.folio main {
+  padding: 0 6% 6%;
+}
+.folio section {
+  border-top: 1px solid var(--line-local);
+  padding: 2em 0;
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  gap: 1em;
+}
+.folio h2 {
+  font: inherit;
+  font-size: 1.35em;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+.folio h2 small {
+  display: block;
+  font: 500 0.5em monospace;
+  letter-spacing: 0.05em;
+  color: var(--a);
+  margin-bottom: 0.8em;
+}
+.folio section p {
+  white-space: pre-line;
+  line-height: 1.7;
+}
+.folio section p + p {
+  margin-top: 1.3em;
+  padding-top: 1.3em;
+  border-top: 1px solid var(--line-local);
+}
+.folio main a {
+  color: var(--a);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.mini .folio {
+  font-size: 2.9cqw;
+}
+.mini .mast {
+  height: 73.6cqw;
+  display: flex;
+  flex-direction: column;
+}
+.mini .cover {
+  min-height: 0;
+  flex: 1;
+  padding: 0;
+  gap: 0.45em 2%;
+}
+.mini .folio h1 {
+  font-size: 3.45em;
+}
+.mini .folio h3 {
+  font-size: 0.94em;
+}
+.mini .intro {
+  font-size: 0.91em;
+}
+.mini .folio header {
+  flex: none;
+}
+.mini .contact {
+  margin-top: 1em;
+}
+.mini .intro,
+.mini .identity h1,
+.mini .identity h3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.mini .identity :is(h1, h3) {
+  -webkit-line-clamp: 2;
+  padding-bottom: 0.08em;
+}
+
+/* Alpine — arched landscape */
+.t0 .cover {
+  grid-template-columns: 49% 49%;
+}
+.t0 h1,
+.t3 h1,
+.t5 h1,
+.t7 h1,
+.t9 h1 {
+  font-family: var(--serif);
+  font-weight: 500;
+}
+.t0 figure {
+  border-radius: 50% 50% 1em 1em / 38% 38% 1em 1em;
+  background: linear-gradient(#e1efec, #ffebc2);
+}
+.t0 figure svg {
+  width: 135%;
+  left: -26%;
+}
+.t0 header strong,
+.t5 header strong {
+  color: var(--a);
+  font-family: var(--serif);
+}
+.t0 h3,
+.t7 h3,
+.t11 h3 {
+  font-size: 0.8em;
+  letter-spacing: 0.04em;
+}
+.t0 section h2,
+.t7 section h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+}
+
+/* Orbit — a luminous night sky */
+.t1 .mast {
+  background: radial-gradient(ellipse at 50% 35%, #50369277, transparent 58%);
+}
+.t1 .cover,
+.t11 .cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.t1 figure {
+  width: 100%;
+  height: 17em;
+}
+.t1 figure img,
+.t11 figure img {
+  width: auto;
+  aspect-ratio: 1;
+  margin: auto;
+  border-radius: 50%;
+}
+.t1 .identity,
+.t11 .identity {
+  align-self: center;
+}
+.t1 h1 {
+  font-weight: 550;
+}
+.t1 .intro,
+.t11 .intro {
+  margin: auto;
+  max-width: 29em;
+}
+.mini .t1 figure {
+  height: 8em;
+}
+.t1 figure svg {
+  height: 98%;
+  width: 100%;
+}
+.t1 .cover figure svg {
+  overflow: visible;
+}
+.t1 .contact,
+.t11 .contact {
+  border: 1px solid var(--line-local);
+  background: #ffffff10;
+  color: var(--ink);
+}
+.t1 section,
+.t3 section,
+.t8 section,
+.t10 section {
+  display: block;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  border: 0;
+  border-radius: 1.4em;
+  padding: 2em;
+  margin-bottom: 1em;
+}
+:is(.t1, .t3, .t8, .t10) h2 {
+  margin-bottom: 1em;
+}
+
+/* Studio — poster typography and a sculptural print */
+.t2 header,
+.t6 header,
+.t9 header {
+  border-bottom: 2px solid;
+}
+.t2 .cover,
+.t6 .cover {
+  grid-template-areas: 'name name' 'illustration summary';
+  grid-template-rows: auto 1fr;
+  gap: 2em 5%;
+  grid-template-columns: 51% 44%;
+}
+.t2 .cover h1,
+.t6 .cover h1 {
+  font-size: min(11cqw, 145px);
+  text-transform: uppercase;
+  font-weight: 950;
+  line-height: 1;
+}
+.t2 .cover h1 {
+  transform: scaleY(1.17);
+  transform-origin: left top;
+  letter-spacing: -0.08em;
+}
+.t2 h3,
+.t6 h3 {
+  margin: 1em 0 0;
+}
+.t2 figure,
+.t6 figure {
+  min-height: 12em;
+}
+.t2 .summary,
+.t6 .summary {
+  align-self: center;
+}
+.t2 .contact,
+.t6 .contact,
+.t9 .contact {
+  border-radius: 0;
+}
+.t2 section,
+.t6 section {
+  border-color: currentColor;
+}
+.t2 h2,
+.t6 h2 {
+  text-transform: uppercase;
+}
+.t2 h2 small,
+.t6 h2 small {
+  display: inline;
+  margin-right: 1em;
+}
+
+/* Bloom — asymmetric botanical stationery */
+.t3 .mast {
+  background: radial-gradient(ellipse at right bottom, #ffd0cf, transparent 65%);
+}
+.t3 .cover {
+  grid-template-areas: 'illustration name' 'illustration summary';
+  grid-template-columns: 45% 53%;
+}
+.t3 figure {
+  align-self: center;
+  aspect-ratio: 0.8;
+}
+.t3 figure svg {
+  width: 108%;
+  left: -4%;
+}
+.t3 h1 {
+  font-style: italic;
+  color: var(--a);
+}
+.t3 .contact {
+  background: #522139;
+}
+.t3 section {
+  background: #fffaf4;
+}
+
+/* Terminal */
+.t4 {
+  font-family: ui-monospace, Consolas, monospace;
+  background-image: radial-gradient(#2b443c 1px, transparent 1px);
+  background-size: 1.2em 1.2em;
+}
+.t4 .mast {
+  padding: 6%;
+}
+.console-window {
+  background: #101f1c;
+  border: 1px solid #354d42;
+  border-radius: 0.9em;
+  overflow: hidden;
+  margin: auto;
+  width: 100%;
+}
+.console-window header {
+  background: #20322f;
+  padding: 0 1.7em;
+  height: 3.5em;
+}
+.console-window strong {
+  font-size: 0.9em !important;
+  letter-spacing: 0.1em !important;
+  color: #ffb565;
+}
+.prompt {
+  padding: 6%;
+}
+.prompt img {
+  float: right;
+  width: 20%;
+  border-radius: 1em;
+}
+.prompt code {
+  display: block;
+  color: var(--a);
+  margin-bottom: 0.45em;
+}
+.prompt h1 {
+  font-size: 3em;
+  color: white;
+}
+.prompt h1:after {
+  content: '';
+  display: inline-block;
+  width: 0.43em;
+  height: 0.83em;
+  background: var(--a);
+  margin-left: 0.14em;
+  vertical-align: baseline;
+}
+.prompt h3,
+.prompt .intro {
+  color: #c5d6d2;
+}
+.prompt .contact {
+  padding: 0;
+  background: none;
+  color: var(--a);
+  border-radius: 0;
+}
+.t4 section {
+  display: block;
+  padding: 1.8em;
+  background: #101f1c;
+}
+.t4 h2 {
+  color: var(--a);
+  margin-bottom: 1em;
+}
+.t4 h2 small {
+  display: inline;
+  font-size: 1em;
+}
+
+/* Coastal — flowing line illustration */
+.t5 .cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+.t5 .identity {
+  align-self: start;
+}
+.t5 .intro {
+  max-width: 25em;
+}
+.t5 figure {
+  position: absolute;
+  inset: auto 0 0;
+  height: 46%;
+  z-index: -1;
+  mask-image: linear-gradient(to top, black 50%, transparent);
+}
+.t5 .mast {
+  padding-bottom: 19%;
+}
+.t5 .cover h1 {
+  font-size: min(12cqw, 150px);
+  font-style: italic;
+}
+.t5:has(img) .cover {
+  display: grid;
+}
+.t5:has(img) figure {
+  position: relative;
+  height: 100%;
+  mask-image: none;
+}
+.t5:has(img) h1 {
+  font-size: 3em;
+}
+.t5:has(img) .mast {
+  padding-bottom: 5%;
+}
+
+/* Mono — monochrome, numbered index */
+.t6 .cover {
+  grid-template-areas: 'name name' 'summary illustration';
+  grid-template-columns: 44% 51%;
+}
+.t6 h3,
+.t6 header,
+.t6 h2 {
+  font-family: monospace;
+}
+.t6 .contact {
+  border-bottom: 1px solid;
+  padding: 0;
+  background: transparent;
+  color: var(--a);
+}
+
+/* Dusk — cinematic full bleed */
+.t7 .mast {
+  background: linear-gradient(#34234e, #ee8f88 67%);
+  color: white;
+}
+.t7 figure {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.t7 figure:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #170e2dc9, transparent 85%), linear-gradient(transparent 45%, #21182e);
+}
+.t7 .cover {
+  grid-template-columns: 58% 40%;
+}
+.t7 h3 {
+  color: #ffdbc2;
+}
+.t7 .contact {
+  background: white;
+  color: #271430;
+}
+.t7 main {
+  padding-top: 4%;
+}
+
+/* Grid — modular bento */
+.tiles {
+  display: grid;
+  grid-template-columns: 56% 1fr;
+  gap: 0.8em;
+  flex: 1;
+  grid-template-areas: 'name illustration' 'summary contact';
+}
+.tiles > * {
+  background: white;
+  border-radius: 1.4em;
+  padding: 1.6em;
+}
+.tiles > div:first-child {
+  background: var(--a);
+  color: white;
+}
+.tiles h3 {
+  color: inherit;
+  font-weight: 500;
+}
+.tiles figure {
+  background: #d2c5ff;
+}
+.tiles .contact {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  background: #cfff79;
+  color: #1c1340;
+  font-size: 1.1em;
+  border-radius: 1.2em;
+}
+.t8 section {
+  background: white;
+}
+.t8 main {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1em;
+}
+.t8 section:nth-child(odd):last-child {
+  grid-column: 1/-1;
+}
+
+/* Press — masthead and fine rules */
+.t9 {
+  font-family: var(--serif);
+}
+.t9 header strong {
+  font-style: italic;
+}
+.t9 .mast h1 {
+  font-size: min(13cqw, 160px);
+  text-align: center;
+  letter-spacing: -0.06em;
+  padding: 0.15em 0;
+}
+.byline {
+  border-block: 1px solid;
+  font:
+    600 0.78em/1.4 'DM Sans Variable',
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 58% 37%;
+  gap: 5%;
+  padding-top: 5%;
+  font-size: 1.2em;
+}
+.columns .intro:first-letter {
+  float: left;
+  font-size: 3.25em;
+  line-height: 0.86;
+  padding-right: 0.09em;
+  color: var(--a);
+}
+.columns blockquote {
+  background: var(--a);
+  color: var(--paper);
+  font-size: 3em;
+  display: grid;
+  place-items: center;
+  font-style: italic;
+}
+.columns figure {
+  grid-area: auto;
+}
+.t9 section {
+  border-top: 3px double;
+}
+
+/* Citrus — playful sticker and heavyweight type */
+.t10 .cover {
+  grid-template-columns: 55% 43%;
+}
+.t10 .cover h1 {
+  font-weight: 950;
+  letter-spacing: -0.08em;
+}
+.t10 figure {
+  aspect-ratio: 1;
+  align-self: center;
+  filter: drop-shadow(0.2em 0.25em 0 #17240c);
+}
+.t10 figure img {
+  border-radius: 50%;
+}
+.t10 .contact,
+.t10 h3 {
+  color: var(--ink);
+}
+.t10 .contact,
+.t10 section {
+  border: 2px solid;
+  box-shadow: 0.25em 0.25em 0 var(--ink);
+}
+.t10 section {
+  background: white;
+}
+
+/* Ember — illuminated waveform */
+.t11 .mast {
+  background: radial-gradient(ellipse at bottom, #a53b16, transparent 67%);
+}
+.t11 figure {
+  height: 9em;
+  width: 100%;
+}
+.t11 .cover {
+  flex-direction: column;
+}
+.t11 figure {
+  order: 3;
+}
+.t11 h1 {
+  font-weight: 400;
+  letter-spacing: -0.06em;
+}
+.t11 main {
+  padding-top: 4%;
+}
+.t11 h2 {
+  font-weight: 400;
+}
+.mini .t11 figure {
+  height: 6em;
+}
+
+@container (max-width:620px) {
+  .frame:not(.mini) .cover {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    min-height: 0;
+  }
+  .frame:not(.mini) .identity {
+    align-self: stretch;
+  }
+  .frame:not(.mini) figure:not(.t7 figure, .t5 figure, .tiles figure) {
+    height: 14em;
+    aspect-ratio: auto;
+    width: 100%;
+  }
+  .frame:not(.mini) .t0 figure {
+    border-radius: 8em 8em 0.7em 0.7em;
+  }
+  .frame:not(.mini) .t5:has(img) figure {
+    height: 15em;
+  }
+  .frame:not(.mini) .t5 .mast {
+    padding-bottom: 36%;
+  }
+  .frame:not(.mini) .folio section {
+    display: block;
+  }
+  .frame:not(.mini) .folio h2 {
+    margin-bottom: 1em;
+  }
+  .frame:not(.mini) .t8 main,
+  .frame:not(.mini) .tiles {
+    grid-template-columns: 1fr;
+  }
+  .frame:not(.mini) .tiles {
+    grid-template-areas: 'name' 'illustration' 'summary' 'contact';
+  }
+  .frame:not(.mini) .tiles figure {
+    height: 14em;
+  }
+  .frame:not(.mini) .columns {
+    font-size: 1em;
+  }
+  .frame:not(.mini) .columns blockquote {
+    font-size: 2em;
+  }
+}
+
+/* Keep complete hero compositions inside the gallery's fixed aspect ratio. */
+
+.mini .folio h3 {
+  font-size: 0.86em;
+}
+.mini .folio .contact {
+  margin-top: 0.75em;
+}
+.mini .t0 .identity h3 {
+  font-size: 0.8em;
+  letter-spacing: 0;
+}
+.mini :is(.t2, .t6) .cover {
+  padding-top: 1em;
+  gap: 1em 5%;
+}
+.mini :is(.t2, .t6) figure {
+  min-height: 0;
+}
+.mini :is(.t2, .t6) .identity {
+  align-self: start;
+}
+.mini :is(.t2, .t6) .identity h1 {
+  font-size: 10.7cqw;
+}
+.mini .t5 .cover {
+  min-height: 0;
+  justify-content: flex-start;
+  padding-top: 1.1em;
+}
+.mini .t5 .mast {
+  padding-bottom: 0;
+}
+.mini .t5 figure {
+  height: 36%;
+}
+.mini .t5 .intro {
+  max-width: 27em;
+}
+.mini .tiles > * {
+  padding: 1.1em;
+}
+.mini .tiles .contact {
+  margin: 0;
+}
+.mini .t8 h1 {
+  font-size: 3em;
+}
+.mini .t1 figure {
+  height: 7.6em;
+}
+.mini .t11 figure {
+  height: 5.8em;
+}
+.mini .t9 .columns {
+  font-size: 1em;
+}
+.mini .t9 .intro {
+  -webkit-line-clamp: 4;
+}
+.mini .t10 figure svg {
+  width: 150%;
+  left: -25%;
+}
+.t5:not(:has(img)) figure {
+  height: 32%;
+}
+.t5:not(:has(img)) .cover {
+  min-height: 0;
+  padding-block: 6% 9%;
+}
+.mini .t5:not(:has(img)) .cover {
+  padding-block: 2% 0;
+}

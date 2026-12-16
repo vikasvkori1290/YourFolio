@@ -1,0 +1,93 @@
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 60px;
+    padding: 44px 0 75px;
+    max-width: 590px;
+  }
+  .hero > div:first-child > h1 {
+    font-size: clamp(35px, 8.8vw, 62px);
+  }
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .links {
+    gap: 16px;
+  }
+}
+@media (max-width: 767px) {
+  nav {
+    height: 70px;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  .brand svg {
+    width: 26px;
+  }
+  .btn {
+    font-size: 13px;
+    padding: 11px 13px;
+  }
+  .links {
+    display: none;
+  }
+  .links.open {
+    display: grid;
+    position: absolute;
+    top: 65px;
+    background: white;
+    padding: 24px;
+    z-index: 5;
+    left: 5%;
+    right: 5%;
+  }
+  .hero form {
+    margin-right: 0;
+    font-size: 13px;
+  }
+  .hero > div:first-child > p {
+    font-size: 16px;
+  }
+  .hero label {
+    padding-left: 3px;
+  }
+  .hint {
+    font-size: 12px;
+  }
+  .float {
+    padding: 9px;
+    font-size: 12px;
+  }
+  .colors i {
+    width: 15px;
+    height: 15px;
+  }
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+  .desk {
+    display: block;
+    height: auto;
+  }
+  .desk:not(.full) .canvas {
+    display: none;
+  }
+  .toolbar {
+    font-size: 12px;
+    gap: 8px;
+  }
+  .toolbar .btn {
+    padding: 9px;
+  }
+  .band a {
+    font-size: 12px;
+  }
+  #root > .frame .folio,
+  .full .folio {
+    font-size: clamp(13px, 3cqw, 18px);
+  }
+  .folio section {
+    display: block;
+  }
+}
