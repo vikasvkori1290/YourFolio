@@ -42,3 +42,39 @@ test('editor opens a saved draft with its preview', async (t) => {
   assert.ok(html.includes('Save draft'));
   assert.ok(html.includes(sample.name));
 });
+
+test('legacy projects become cards with separate demo and source links', () => {
+  const html = render(Portfolio, {
+    draft: {
+      ...sample,
+      sections: [
+        {
+          title: 'Projects',
+          text: 'Map — Plan a route\nStack: React, CSS\nhttps://example.org/demo\nhttps://github.com/example/map\n\nNotes — A writing app',
+        },
+      ],
+    },
+  });
+  assert.equal(html.match(/class="project-card"/g).length, 2);
+  assert.match(html, /href="https:\/\/example.org\/demo"/);
+  assert.match(html, /href="https:\/\/github.com\/example\/map"/);
+  assert.match(html, /View projects/);
+  assert.match(html, /All projects/);
+});
+test('unsafe project URLs are not rendered', () => {
+  const html = render(Portfolio, {
+    draft: {
+      ...sample,
+      sections: [
+        {
+          title: 'Projects',
+          text: '',
+          projects: [
+            { name: 'Example', demo: 'javascript:alert(1)', image: 'data:text/html,unsafe' },
+          ],
+        },
+      ],
+    },
+  });
+  assert.doesNotMatch(html, /javascript:|data:text\/html/);
+});

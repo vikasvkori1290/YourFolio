@@ -34,8 +34,26 @@ Use a persistent random JWT_SECRET to keep sessions across restarts. Production 
 
 Optional OAuth callbacks are /api/oauth/google and /api/oauth/github under ORIGIN. Supply each provider's ID and secret in backend/.env. For OAuth testing use the compiled site on port 3000.
 
-Publish at /username. PDF imports use the first eight text pages and common English headings. Profile imports are manual snapshots. LinkedIn adds a link only.
+Publish at /username. Run `npm run setup:ai` once to install the verified [MiniLM](https://huggingface.co/Xenova/all-MiniLM-L6-v2) model. Set NVIDIA_API_KEY in backend/.env to enable Kimi K3.1 Pro for both document extraction and portfolio structuring. The editor requests consent before sending up to 10 rendered pages and extracted text to Kimi through NVIDIA NIM. Local extraction and structuring are available as fallbacks. MiniLM classifies unfamiliar headings and unlabelled content alongside parsing rules. Without model files, the editor indicates basic parsing. Scanned PDFs need cloud extraction or prior OCR. Review all sections before publishing. Profile imports are manual snapshots. LinkedIn adds a link only.
 
 ## UI components
 
 The frontend adapts the free [beUI](https://beui.dev/) expanding arrow button, tilt card, bouncy accordion and color selector in `frontend/src/components/ui`. See [the MIT license](frontend/BEUI-LICENSE.txt). The password field, copy-link feedback and segmented control are local implementations inspired by beUI. Motion respects the user's reduced-motion preference.
+
+## Deploy on Vercel
+
+Import the GitHub repository into Vercel and leave the Root Directory at the repository root. Select Vite and Node.js 24. The checked-in configuration builds the frontend into frontend/dist, serves portfolio routes through the SPA, and runs the Express API under /api on the same domain.
+
+Set these variables in the Vercel project before deploying. Use production credentials and set each variable in the environments where the feature should run.
+
+| Variable                                                            | Purpose                                                                                                                                             |
+| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| MONGODB_URI                                                         | Required. Atlas connection string for persistent accounts and portfolios. Use a database reachable from the deployed function.                      |
+| JWT_SECRET                                                          | Required. Stable random value for signing sessions.                                                                                                 |
+| ORIGIN                                                              | Required. Exact HTTPS production URL without a trailing slash. Set the preview value to the preview hostname if testing authenticated writes there. |
+| GOOGLE_ID and GOOGLE_SECRET                                         | Enable Google sign-in. Add ORIGIN/api/oauth/google to the Google OAuth client's authorized redirect URIs.                                           |
+| GITHUB_ID and GITHUB_SECRET                                         | Enable GitHub sign-in. Set the GitHub OAuth callback to ORIGIN/api/oauth/github.                                                                    |
+| NVIDIA_API_KEY                                                      | Enable cloud CV extraction and structuring with Kimi.                                                                                               |
+| CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET | Enable profile photo uploads.                                                                                                                       |
+
+After deployment, open /api/me to check API startup, then test sign-in, saving a draft and publishing a portfolio. Add or change environment variables in Vercel and redeploy to pick them up. SQLite and the optional local MiniLM runtime are for local development. The Vercel editor accepts PDFs and photos up to 4 MB per file to fit the function request limit.

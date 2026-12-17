@@ -2,6 +2,7 @@ import { findUser, saveUser } from '../repositories/users.js';
 import { requireUser } from '../middleware/session.js';
 import { Router } from 'express';
 import { fail } from '../middleware/errors.js';
+import { visibleConnectors } from '../services/connectors.js';
 
 const router = Router();
 export default router;
@@ -24,8 +25,15 @@ router.post('/save', requireUser, async ({ user, body: { draft, slug, action } }
   if (action === 'publish' && !draft.name.trim()) return fail(res, 'Add your name first.');
   if (user.live && slug !== user.slug) return fail(res, 'Unpublish before changing your address.');
   user.slug = slug;
-  user.draft = draft;
-  if (action === 'publish') user.live = draft;
+  const content = { ...draft };
+  delete content.activity;
+  user.draft = content;
+  if (action === 'publish') {
+    const activity = visibleConnectors(user.connectors, content.connectorVisibility);
+    const publicContent = { ...content };
+    delete publicContent.connectorVisibility;
+    user.live = activity.length ? { ...publicContent, activity } : publicContent;
+  }
   if (action === 'hide') user.live = null;
   try {
     await saveUser(user);

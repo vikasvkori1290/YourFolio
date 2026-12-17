@@ -15,8 +15,20 @@ import { ContentPanel } from '../editor/ContentPanel.jsx';
 import { ConnectPanel } from '../editor/ConnectPanel.jsx';
 import { Gallery } from '../components/Gallery.jsx';
 import { Portfolio } from '../components/Portfolio.jsx';
+import { AppearanceControls } from '../editor/AppearanceControls.jsx';
 
-export function Editor({ account, run, busy, error }) {
+const activityLabels = {
+  GitHub: 'Show profile and repositories',
+  LinkedIn: 'Show profile link',
+  'Dev.to': 'Show profile and articles',
+  Medium: 'Show profile and articles',
+  Hashnode: 'Show publication and posts',
+  LeetCode: 'Show profile and solved counts',
+  Codeforces: 'Show profile and contest rating',
+  'Stack Overflow': 'Show profile and reputation',
+};
+
+export function Editor({ account, run, busy, error, resumeProvider }) {
   const requestedTheme = Number(query.get('theme') ?? account.draft?.theme ?? sessionStorage.theme);
   const selectedTheme =
     Number.isInteger(requestedTheme) && themes[requestedTheme] ? requestedTheme : 0;
@@ -44,6 +56,29 @@ export function Editor({ account, run, busy, error }) {
       );
     });
   }
+  const [connectors, setConnectors] = useState(account.connectors || {});
+  const visibility = draft.connectorVisibility || {};
+  function toggle(platform, key, checked) {
+    patch({
+      connectorVisibility: {
+        ...visibility,
+        [platform]: { ...visibility[platform], [key]: checked },
+      },
+    });
+  }
+  const activity = Object.entries(connectors).flatMap(([platform, data]) => {
+    const show = visibility[platform];
+    if (!show?.activity && !show?.heatmap) return [];
+    return [
+      {
+        platform,
+        url: data.url,
+        showActivity: show.activity,
+        text: show.activity ? data.text : '',
+        calendar: show.heatmap ? data.calendar : [],
+      },
+    ];
+  });
   return (
     <div className="editor">
       <div className="toolbar">
@@ -90,9 +125,19 @@ export function Editor({ account, run, busy, error }) {
               label="Editor panel"
             />
             {tab === 0 ? (
-              <ContentPanel draft={draft} patch={patch} run={run} setMessage={setMessage} />
+              <ContentPanel
+                draft={draft}
+                patch={patch}
+                run={run}
+                setMessage={setMessage}
+                resumeProvider={resumeProvider}
+              />
             ) : tab === 1 ? (
               <>
+                <AppearanceControls
+                  appearance={draft.appearance}
+                  onChange={(appearance) => patch({ appearance })}
+                />
                 <ColorSelector
                   value={draft.accent || themes[draft.theme][3]}
                   onValueChange={(accent) => patch({ accent })}
@@ -124,19 +169,82 @@ export function Editor({ account, run, busy, error }) {
                 <Gallery selected={draft.theme} pick={(theme) => patch({ theme, accent: '' })} />
               </>
             ) : (
-              <ConnectPanel
-                busy={busy}
-                run={run}
-                patch={patch}
-                sections={draft.sections}
-                setTab={setTab}
-                setMessage={setMessage}
-              />
+              <>
+                <div className="grid gap-3">
+                  <a href="/dashboard" className="underline">
+                    Manage connected profiles
+                  </a>
+                  {Object.entries(connectors).map(([platform, data]) => (
+                    <fieldset key={platform} className="rounded-lg border border-[#dce4db] p-3">
+                      <legend className="px-1 font-semibold">{platform}</legend>
+                      <p className="mb-2 text-sm">
+                        <a href={data.url} target="_blank" rel="noreferrer" className="underline">
+                          {data.handle}
+                        </a>{' '}
+                        · Connected
+                      </p>
+                      <label className="flex items-center gap-3">
+                        <input
+                          className="!w-auto"
+                          type="checkbox"
+                          role="switch"
+                          checked={!!visibility[platform]?.activity}
+                          onChange={(event) => toggle(platform, 'activity', event.target.checked)}
+                        />
+                        {activityLabels[platform] || 'Show profile and public activity'}
+                      </label>
+                      {platform === 'GitHub' && (
+                        <label className="flex items-center gap-3">
+                          <input
+                            className="!w-auto"
+                            type="checkbox"
+                            role="switch"
+                            disabled={!data.calendar?.length && !visibility[platform]?.heatmap}
+                            checked={!!visibility[platform]?.heatmap}
+                            onChange={(event) => toggle(platform, 'heatmap', event.target.checked)}
+                          />
+                          Show daily contribution heatmap
+                        </label>
+                      )}
+                      {data.warning && <p className="text-xs">{data.warning}</p>}
+                      <button
+                        className="mt-3 text-sm underline"
+                        disabled={busy}
+                        onClick={() =>
+                          run(async () => {
+                            const refreshed = await api('connectors', {
+                              platform,
+                              value: data.url,
+                            });
+                            setConnectors((current) => ({ ...current, [platform]: refreshed }));
+                            setMessage(refreshed.warning || platform + ' refreshed.');
+                          })
+                        }
+                      >
+                        Refresh activity
+                      </button>
+                    </fieldset>
+                  ))}
+                </div>
+                <ConnectPanel
+                  busy={busy}
+                  run={run}
+                  onConnect={(platform, data) => {
+                    setConnectors((current) => ({ ...current, [platform]: data }));
+                    if (!visibility[platform]) toggle(platform, 'activity', true);
+                    setMessage(
+                      data.warning
+                        ? platform + ' connected. ' + data.warning
+                        : platform + ' connected. Choose what to show, then publish.',
+                    );
+                  }}
+                />
+              </>
             )}{' '}
           </aside>
         )}
         <div className="canvas">
-          <Portfolio draft={draft} />
+          <Portfolio draft={{ ...draft, activity }} />
         </div>
       </div>
     </div>

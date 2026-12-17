@@ -4,12 +4,31 @@ import { mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 import mongoose from 'mongoose';
-let get, save, create;
+let get, save, create, setConnector;
 if (env.MONGODB_URI) {
   await mongoose.connect(env.MONGODB_URI);
   await User.init();
   get = (q) => User.findOne(q).lean();
-  save = (u) => User.replaceOne({ _id: u._id }, u);
+  save = (u) =>
+    User.updateOne({ _id: u._id }, { $set: { slug: u.slug, draft: u.draft, live: u.live } });
+  setConnector = (id, platform, data) =>
+    User.updateOne(
+      { _id: id },
+      [
+        {
+          $set: {
+            connectors: {
+              $setField: {
+                field: platform,
+                input: { $ifNull: ['$connectors', {}] },
+                value: data ? { $literal: data } : '$' + '$REMOVE',
+              },
+            },
+          },
+        },
+      ],
+      { updatePipeline: true },
+    );
   create = (u) => User.create(u);
 } else {
   const { DatabaseSync } = await import('node:sqlite');
@@ -29,6 +48,20 @@ if (env.MONGODB_URI) {
   save = (u) =>
     db
       .prepare('UPDATE users SET slug=?,data=? WHERE id=?')
-      .run(u.slug || null, JSON.stringify(u), u._id);
+      .run(
+        u.slug || null,
+        JSON.stringify({ ...get({ _id: u._id }), slug: u.slug, draft: u.draft, live: u.live }),
+        u._id,
+      );
+  setConnector = (id, platform, data) => {
+    const user = get({ _id: id });
+    const connectors = { ...user.connectors };
+    if (data) connectors[platform] = data;
+    else delete connectors[platform];
+    db.prepare('UPDATE users SET data=? WHERE id=?').run(
+      JSON.stringify({ ...user, connectors }),
+      id,
+    );
+  };
 }
-export { get as findUser, save as saveUser, create as createUser };
+export { setConnector, get as findUser, save as saveUser, create as createUser };

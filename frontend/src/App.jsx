@@ -46,7 +46,22 @@ export function App() {
         {error || (site === undefined ? 'Loading…' : 'Portfolio unavailable')} <Brand />
       </div>
     );
-  if (!me) return <div className="center">{error || 'Loading…'}</div>;
+  if (!me)
+    return (
+      <div className="center">
+        {error ? (
+          <div className="grid justify-items-center gap-4 text-center">
+            <Brand />
+            <p role="alert">YourFolio couldn’t reach its server.</p>
+            <button className="btn" onClick={() => window.location.reload()}>
+              Retry
+            </button>
+          </div>
+        ) : (
+          'Loading…'
+        )}
+      </div>
+    );
   const account = me.account;
   function start(i = theme) {
     sessionStorage.theme = i;
@@ -62,7 +77,15 @@ export function App() {
       navigate('/');
     });
   if (path === 'editor' && account)
-    return <Editor account={account} run={run} busy={busy} error={error} />;
+    return (
+      <Editor
+        account={account}
+        run={run}
+        busy={busy}
+        error={error}
+        resumeProvider={me.resumeProvider}
+      />
+    );
   return (
     <>
       <Navbar account={account} logout={logout} setModal={setModal} start={start} />

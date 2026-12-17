@@ -5,7 +5,13 @@ export async function api(url, data) {
     data
       ? {
           method: 'POST',
-          headers: { 'Content-Type': file ? 'application/pdf' : 'application/json' },
+          headers: {
+            'Content-Type': file
+              ? url === 'photo'
+                ? data.type
+                : 'application/pdf'
+              : 'application/json',
+          },
           body: file ? data : JSON.stringify(data),
         }
       : {},

@@ -21,7 +21,7 @@ export async function session(req, res, next) {
 export const requireUser = (req, res, next) =>
   req.user ? next() : res.status(401).json({ error: 'Please sign in again.' });
 export const login = (res, id) =>
-  res.cookie('session', jwt.sign({ id }, secret, { expiresIn: '14d' }), {
+  res.cookie('session', jwt.sign({ id }, secret, { expiresIn: '30d' }), {
     ...opts,
-    maxAge: 1209600000,
+    maxAge: 30 * 24 * 60 * 60 * 1000,
   });

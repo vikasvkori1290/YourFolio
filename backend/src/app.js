@@ -9,6 +9,7 @@ import auth from './routes/auth.js';
 import portfolios from './routes/portfolios.js';
 import imports from './routes/imports.js';
 export const app = express();
+if (process.env.VERCEL === '1') app.set('trust proxy', 1);
 app.use(cookies(), express.json({ limit: '128kb' }));
 app.use(
   '/api',
@@ -21,6 +22,8 @@ app.use(
 );
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Route not found' }));
 app.use(errorHandler);
-const dist = fileURLToPath(new URL('../../frontend/dist/', import.meta.url));
-app.use(express.static(dist));
-app.get('/{*path}', (_, res) => res.sendFile('index.html', { root: dist }));
+if (process.env.VERCEL !== '1') {
+  const dist = fileURLToPath(new URL('../../frontend/dist/', import.meta.url));
+  app.use(express.static(dist));
+  app.get('/{*path}', (_, res) => res.sendFile('index.html', { root: dist }));
+}

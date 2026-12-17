@@ -20,9 +20,34 @@ export const sample = {
   sections: [
     {
       title: 'Selected projects',
-      text: 'Forma — A collaborative design system\n\nAtlas — A travel journal for explorers',
+      text: '',
+      projects: [
+        {
+          name: 'YourFolio',
+          stack: 'React, Node.js, MongoDB',
+          description:
+            'A portfolio builder that turns a CV into an editable website. Import your work, switch designs and publish a single link.',
+          source: 'https://github.com/vikasvkori1290/YourFolio',
+        },
+        {
+          name: 'Atlas',
+          stack: 'React, Maps',
+          description:
+            'A travel journal for explorers. Organize a trip around a map and keep photos, notes and favourite places together.',
+        },
+        {
+          name: 'Forma',
+          stack: 'Figma, Design systems',
+          description:
+            'A collaborative design system for small product teams. Shared patterns bring accessible forms and consistent navigation to every screen.',
+        },
+      ],
     },
-    { title: 'Experience', text: 'Design Engineer · Studio North' },
+    { title: 'Skills', text: 'React, JavaScript, Node.js, Figma, UI design, Prototyping' },
+    {
+      title: 'Experience',
+      text: 'Design Engineer · Studio North\nBuilding tools for designers and developers.\n\nProduct Designer · Forma\nDesigned shared components for web products.',
+    },
   ],
 };
 export const blank = {

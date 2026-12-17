@@ -5,7 +5,7 @@
     padding: 44px 0 75px;
     max-width: 590px;
   }
-  .hero > div:first-child > h1 {
+  .hero > div:first-child > h2 {
     font-size: clamp(35px, 8.8vw, 62px);
   }
   .gallery {
@@ -42,14 +42,13 @@
     left: 5%;
     right: 5%;
   }
-  .hero form {
-    margin-right: 0;
+  .opening form {
     font-size: 13px;
   }
   .hero > div:first-child > p {
     font-size: 16px;
   }
-  .hero label {
+  .opening label {
     padding-left: 3px;
   }
   .hint {

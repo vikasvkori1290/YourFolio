@@ -17,7 +17,8 @@
     "lint": "eslint frontend backend",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "npm run format:check && npm run lint && npm test && npm run build"
+    "check": "npm run format:check && npm run lint && npm test && npm run build",
+    "setup:ai": "node backend/scripts/setup-model.js"
   },
   "devDependencies": {
     "@eslint/js": "^9",

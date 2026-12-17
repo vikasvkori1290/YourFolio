@@ -5,4 +5,6 @@
 @import './dialogs.css';
 @import './editor.css';
 @import './responsive.css';
+@import './integrations.css';
+@import './interactions.css';
 @source "../";

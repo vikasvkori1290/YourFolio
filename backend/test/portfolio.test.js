@@ -31,6 +31,28 @@ try {
   await request('auth', { ...account, email: 'other@example.com', signup: true });
   await request('save', { draft, slug }, 400);
   await request('auth', account);
+  await request(
+    'connectors',
+    { platform: 'LinkedIn', value: 'https://example.com/in/sample' },
+    400,
+  );
+  await request('connectors', {
+    platform: 'LinkedIn',
+    value: 'https://www.linkedin.com/in/sample',
+  });
+  assert.equal((await request('me')).account.connectors.LinkedIn.handle, 'sample');
+  assert.equal((await request('site/sample')).activity, undefined);
+  await request('save', {
+    draft: { ...draft, connectorVisibility: { LinkedIn: { activity: true } } },
+    slug,
+    action: 'publish',
+  });
+  assert.equal((await request('site/sample')).activity[0].url, 'https://linkedin.com/in/sample');
+  await request('connectors', { platform: 'LinkedIn', disconnect: true });
+  assert.equal((await request('me')).account.connectors.LinkedIn, undefined);
+  assert.equal((await request('site/sample')).activity.length, 1);
+  await request('save', { draft, slug, action: 'publish' });
+  assert.equal((await request('site/sample')).activity, undefined);
   await request('save', { draft, slug, action: 'hide' });
   assert.equal(await request('site/sample'), null);
   console.log('Passed account, publishing, private draft, ownership and unpublish tests');

@@ -1,86 +1,110 @@
+import { themes } from '../data/portfolio.js';
 import { BouncyAccordion } from '../components/ui/BouncyAccordion.jsx';
 import { ExpandingArrowButton } from '../components/ui/ExpandingArrowButton.jsx';
 import { path } from '../navigation.js';
 import { api } from '../services/api.js';
 import { ArrowRight, Check, Globe, Palette } from 'lucide-react';
 import { Portfolio } from '../components/Portfolio.jsx';
-import { sample, platforms } from '../data/portfolio.js';
+import { IntegrationMap } from '../components/IntegrationMap.jsx';
+import { sample } from '../data/portfolio.js';
 import { Gallery } from '../components/Gallery.jsx';
 import { Brand } from '../components/Brand.jsx';
 
 export function Home({ slug, setSlug, start, run, error, busy, modal }) {
+  const preview = new URLSearchParams(location.search).get('preview');
+  if (path === 'templates' && preview !== null && themes[Number(preview)]) {
+    const theme = Number(preview);
+    return (
+      <>
+        <div className="template-actions">
+          <a href="/templates">← All templates</a>
+          <strong>{themes[theme][0]} preview</strong>
+          <button className="btn" onClick={() => start(theme)}>
+            Use template
+          </button>
+        </div>
+        <Portfolio draft={{ ...sample, theme }} />
+      </>
+    );
+  }
   return (
     <>
-      {' '}
       {path !== 'templates' && (
-        <section className="wrap hero">
-          <div>
-            <div className="badge">
-              <span /> Free forever · No credit card
-            </div>
-            <h1>
-              Turn your resume
-              <br />
-              into a <em>live portfolio.</em>
-            </h1>
-            <p>
-              Bring your projects, skills, and experience together in one beautiful website. Ready
-              to share in minutes.
-            </p>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                run(async () => {
-                  if (slug && !(await api('name/' + encodeURIComponent(slug))).available)
-                    throw Error(
-                      'Address taken or invalid. Use 3–30 lowercase letters, digits or hyphens.',
-                    );
-                  start();
-                });
-              }}
-            >
-              <label>
-                {location.host}/
-                <input
-                  aria-label="Portfolio address"
-                  placeholder="yourname"
-                  value={slug}
-                  onChange={(e) => setSlug(e.target.value.toLowerCase())}
-                />
-              </label>
-              <ExpandingArrowButton type="submit" disabled={busy}>
-                {busy ? 'Checking…' : 'Claim your link'}
-              </ExpandingArrowButton>
-            </form>
-            {error && !modal && <p role="alert">{error}</p>}
-            <div className="hint">
-              <Check /> No coding needed <Check /> 12 free templates
-            </div>
+        <>
+          {' '}
+          <div className="wrap opening">
+            <IntegrationMap>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  run(async () => {
+                    if (slug && !(await api('name/' + encodeURIComponent(slug))).available)
+                      throw Error(
+                        'Address taken or invalid. Use 3–30 lowercase letters, digits or hyphens.',
+                      );
+                    start();
+                  });
+                }}
+              >
+                <label>
+                  {location.host}/
+                  <input
+                    aria-label="Portfolio address"
+                    placeholder="yourname"
+                    value={slug}
+                    onChange={(e) => setSlug(e.target.value.toLowerCase())}
+                  />
+                </label>
+                <ExpandingArrowButton type="submit" disabled={busy}>
+                  {busy ? 'Checking…' : 'Claim your link'}
+                </ExpandingArrowButton>
+              </form>
+              {error && !modal && <p role="alert">{error}</p>}
+            </IntegrationMap>
           </div>
-          <div className="scene">
-            <div className="dots" />
-            <div className="browser">
-              <div className="bar">
-                <i />
-                <i />
-                <i />
-                <span>
-                  <Globe size={11} /> alex.yourfolio
-                </span>
+          <section className="wrap hero">
+            <div>
+              <div className="badge">
+                <span /> Free forever · No credit card
               </div>
-              <Portfolio draft={sample} mini />
+              <h2>
+                Turn your resume
+                <br />
+                into a <em>live portfolio.</em>
+              </h2>
+              <p>
+                Bring your projects, skills, and experience together in one beautiful website. Ready
+                to share in minutes.
+              </p>
+              <div className="hint mt-5">
+                <Check /> No coding needed <Check /> 12 free templates
+              </div>
             </div>
-            <div className="float published">
-              <Check size={20} /> Published
+            <div className="scene">
+              <div className="dots" />
+              <div className="browser">
+                <div className="bar">
+                  <i />
+                  <i />
+                  <i />
+                  <span>
+                    <Globe size={11} /> alex.yourfolio
+                  </span>
+                </div>
+                <Portfolio draft={sample} mini />
+              </div>
+              <div className="float published">
+                <Check size={20} /> Published
+              </div>
+              <div className="float colors">
+                <Palette size={18} />
+                {['#205843', '#eab555', '#ef977a', '#ad9cdd'].map((x) => (
+                  <i key={x} style={{ background: x }} />
+                ))}
+              </div>
             </div>
-            <div className="float colors">
-              <Palette size={18} />
-              {['#205843', '#eab555', '#ef977a', '#ad9cdd'].map((x) => (
-                <i key={x} style={{ background: x }} />
-              ))}
-            </div>
-          </div>
-        </section>
+          </section>
+        </>
       )}
       <section className="band">
         <div className="wrap py-14">
@@ -112,16 +136,7 @@ export function Home({ slug, setSlug, start, run, error, busy, modal }) {
             </div>
           ))}
         </div>
-        <div id="integrations" className="py-10">
-          <h2>Bring your work together.</h2>
-          <div className="flex flex-wrap gap-3 mt-6">
-            {platforms.map((x) => (
-              <span className="card" key={x}>
-                {x}
-              </span>
-            ))}
-          </div>
-        </div>
+        {path === 'templates' && <IntegrationMap />}
         <div id="faq" className="py-10">
           <h2 className="mb-6">FAQ</h2>
           <BouncyAccordion

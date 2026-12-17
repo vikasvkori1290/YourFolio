@@ -16,10 +16,18 @@ const providers = ['google', 'github'].filter(
 router.get('/me', ({ user }, res) =>
   res.json({
     providers,
-    account: user ? { draft: user.draft, slug: user.slug, published: !!user.live } : null,
+    resumeProvider: process.env.NVIDIA_API_KEY?.trim() ? 'kimi' : 'local',
+    account: user
+      ? {
+          draft: user.draft,
+          connectors: user.connectors || {},
+          slug: user.slug,
+          published: !!user.live,
+        }
+      : null,
   }),
 );
-router.post('/logout', (_, res) => res.clearCookie('session').json({}));
+router.post('/logout', (_, res) => res.clearCookie('session', opts).json({}));
 router.post(
   '/auth',
   rateLimit({ windowMs: 60000, limit: 12 }),
